@@ -1,0 +1,76 @@
+
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+dist/
+build/
+
+# =========================
+# Virtual environment
+# =========================
+venv/
+.venv/
+env/
+
+# =========================
+# Environment variables / API keys
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# IDE and editor
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+
+# =========================
+# Temporary files
+# =========================
+*.tmp
+*.bak
+*.old
+
+# =========================
+# Evaluation outputs
+# =========================
+results/evaluation/
+results/transcripts/
+results/groq
+results/gemini
+results/judge
+
+# Calibration backups
+results/calibration/
+
+# =========================
+# Python testing/cache
+# =========================
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+create_dataset.py

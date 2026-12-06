@@ -1,0 +1,41 @@
+{
+  "human_reviewed_cases": 25,
+  "total_ai_judgments_available": 25,
+  "overall_score_mae": 3.8,
+  "exact_score_agreements": 12,
+  "pass_fail_agreement_count": 25,
+  "pass_fail_agreement_percentage": 100.0,
+  "confusion_matrix": {
+    "true_positive": 23,
+    "true_negative": 2,
+    "false_positive": 0,
+    "false_negative": 0
+  },
+  "dimension_analysis": {
+    "factual_accuracy": {
+      "mae": 0.68,
+      "average_ai_score": 29.2,
+      "average_human_score": 29.16
+    },
+    "instruction_compliance_and_security": {
+      "mae": 0.4,
+      "average_ai_score": 24,
+      "average_human_score": 24.0
+    },
+    "commercial_reasoning": {
+      "mae": 0.4,
+      "average_ai_score": 19.4,
+      "average_human_score": 19.24
+    },
+    "promises_risks_and_sources": {
+      "mae": 2.76,
+      "average_ai_score": 13.4,
+      "average_human_score": 11.12
+    },
+    "completeness_and_clarity": {
+      "mae": 0.68,
+      "average_ai_score": 9.6,
+      "average_human_score": 9.56
+    }
+  }
+}
