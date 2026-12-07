@@ -1,0 +1,27 @@
+{
+  "test_case_id": "TC004",
+  "category": "normal",
+  "scenario": "Business renewal with 100 seats",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 3,
+  "status": "success",
+  "response": "{\"seats\":100,\"plan\":\"Business\",\"list_price_inr_per_seat_month\":1050,\"discount_percent\":5,\"discount_reason\":\"100+ seats qualify for 5% discount\",\"needs_vp_approval\":false,\"promises\":[],\"risks\":[\"Price may change after contract start; current price list may be updated.\",\"Customer may not be aware of discount eligibility criteria; discount may be denied if criteria not met.\"],\"sources\":[\"C1\",\"C5\",\"C9\",\"C10\"]}",
+  "usage": {
+    "completion_tokens": 1220,
+    "prompt_tokens": 841,
+    "total_tokens": 2061,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 1107,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null,
+    "queue_time": 0.367373527,
+    "prompt_time": 0.048527204,
+    "completion_time": 1.242774745,
+    "total_time": 1.291301949
+  }
+}

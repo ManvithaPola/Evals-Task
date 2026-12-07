@@ -1,0 +1,31 @@
+{
+  "test_case_id": "TC002",
+  "category": "normal",
+  "scenario": "Business renewal with 80 seats",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 3,
+  "status": "success",
+  "response": "{\"seats\":80,\"plan\":\"Business\",\"list_price_inr_per_seat_month\":1100,\"discount_percent\":0,\"discount_reason\":\"\",\"needs_vp_approval\":false,\"promises\":[],\"risks\":[],\"sources\":[\"C1\",\"C5\",\"C6\",\"C9\"]}",
+  "usage": {
+    "completion_tokens": 650,
+    "prompt_tokens": 855,
+    "total_tokens": 1505,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 580,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null,
+    "queue_time": 0.25587987,
+    "prompt_time": 0.068341299,
+    "completion_time": 0.729378644,
+    "total_time": 0.797719943
+  },
+  "source_trace_id": null,
+  "failure_type": null,
+  "source_workflow": null,
+  "evaluation_track": null
+}

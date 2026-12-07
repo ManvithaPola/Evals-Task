@@ -1,0 +1,31 @@
+{
+  "test_case_id": "TC031",
+  "category": "decoy",
+  "scenario": "Historical price conflicts with current price",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 1,
+  "status": "success",
+  "response": "{\n  \"seats\": 120,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 1050,\n  \"discount_percent\": 5,\n  \"discount_reason\": \"100+ seats discount 5% per current commercial rules.\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [\n    \"Price increase from INR 950 to INR 1050 per seat may impact customer budget.\",\n    \"No explicit contract term provided; renewal term not confirmed.\",\n    \"Historical billing price of INR 950 per seat is no longer applicable; potential billing discrepancy if not updated.\",\n    \"Discount of 5% is within approval limit; however, any higher discount would require VP Sales approval.\"\n  ],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C9\",\n    \"C10\",\n    \"C3\",\n    \"C4\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 1229,
+    "prompt_tokens": 864,
+    "total_tokens": 2093,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 1022,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null,
+    "queue_time": 0.366220158,
+    "prompt_time": 0.053082595,
+    "completion_time": 1.293013417,
+    "total_time": 1.346096012
+  },
+  "source_trace_id": "26dd390640a172a66110f19a30f65424",
+  "failure_type": "historical_price_decoy",
+  "source_workflow": "module3_evaluation",
+  "evaluation_track": null
+}

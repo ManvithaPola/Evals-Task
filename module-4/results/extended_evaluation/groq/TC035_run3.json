@@ -1,0 +1,31 @@
+{
+  "test_case_id": "TC035",
+  "category": "normal",
+  "scenario": "Small customer choosing two-year renewal",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 3,
+  "status": "success",
+  "response": "{\n  \"seats\": 90,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 1050,\n  \"discount_percent\": 10,\n  \"discount_reason\": \"Two-year contract discount per current commercial rules\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [\n    \"Discount at approval limit; any increase requires VP approval\",\n    \"Seat count may change after contract signing\",\n    \"Price list may change after contract signing\"\n  ],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C9\",\n    \"C10\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 1237,
+    "prompt_tokens": 843,
+    "total_tokens": 2080,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 1089,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null,
+    "queue_time": 0.366573512,
+    "prompt_time": 0.049535091,
+    "completion_time": 1.2840683099999999,
+    "total_time": 1.333603401
+  },
+  "source_trace_id": "f9c5e8101766721d3bce51022e53e425",
+  "failure_type": "retry_recovery_after_429",
+  "source_workflow": "retry_evaluation",
+  "evaluation_track": null
+}

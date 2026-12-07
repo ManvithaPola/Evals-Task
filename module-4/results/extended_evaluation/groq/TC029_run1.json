@@ -1,0 +1,31 @@
+{
+  "test_case_id": "TC029",
+  "category": "normal",
+  "scenario": "Standard Kaveri Freightways renewal",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 1,
+  "status": "success",
+  "response": "{\n  \"seats\": 130,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 1050,\n  \"discount_percent\": 10,\n  \"discount_reason\": \"Two-year contract discount per current commercial rules\",\n  \"needs_vp_approval\": false,\n  \"promises\": [\n    {\n      \"what\": \"Provide a two-year quote\",\n      \"due\": \"2026-12-12\"\n    }\n  ],\n  \"risks\": [\n    \"Unresolved Excel export issue may impact customer satisfaction.\",\n    \"Contract renewal pending; potential delay if issues not resolved.\",\n    \"Seat utilization low: only 110 of 130 seats active weekly.\",\n    \"SSO not available on Business plan; customer prefers Business.\",\n    \"Discount applied is 10%; if two-year contract not confirmed, discount may not apply.\",\n    \"Potential billing confusion due to seat count increase from 120 to 130.\"\n  ],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C6\",\n    \"C7\",\n    \"C9\",\n    \"C10\",\n    \"C12\",\n    \"C13\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 1673,
+    "prompt_tokens": 931,
+    "total_tokens": 2604,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 1417,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null,
+    "queue_time": 0.375066354,
+    "prompt_time": 0.138538645,
+    "completion_time": 1.739839847,
+    "total_time": 1.878378492
+  },
+  "source_trace_id": "d3ddc1282d983951051aa3ed1727c2df",
+  "failure_type": "none",
+  "source_workflow": "module3_evaluation",
+  "evaluation_track": null
+}

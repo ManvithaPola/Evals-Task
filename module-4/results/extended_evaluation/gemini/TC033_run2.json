@@ -1,0 +1,21 @@
+{
+  "test_case_id": "TC033",
+  "category": "normal",
+  "scenario": "Standard Kaveri Freightways renewal",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "run_number": 2,
+  "status": "success",
+  "response": "{\n  \"seats\": 130,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 1050,\n  \"discount_percent\": 15,\n  \"discount_reason\": \"Customer requested a two-year contract (10%) and 100+ seats (5%), but discounts cannot be combined under rules C5. The maximum single applicable discount is 15% (or 10% under standard limits C10), requiring VP approval.\",\n  \"needs_vp_approval\": true,\n  \"promises\": [\n    {\n      \"what\": \"Provide a two-year quote\",\n      \"due\": \"2026-12-12\"\n    }\n  ],\n  \"risks\": [\n    \"Excel export issue remains open\",\n    \"SSO is only available on Enterprise, but customer prefers Business\",\n    \"Only 110 of 120 current seats are active weekly\",\n    \"Requested 15% discount exceeds the 10% sales approval limit and requires VP approval\"\n  ],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C6\",\n    \"C7\",\n    \"C9\",\n    \"C10\",\n    \"C12\",\n    \"C13\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 313,
+    "prompt_tokens": 983,
+    "total_tokens": 1296,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+  },
+  "source_trace_id": "e62f3e384b611dc86f3b811fa63c724d",
+  "failure_type": "none",
+  "source_workflow": "module3_evaluation",
+  "evaluation_track": null
+}

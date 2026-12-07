@@ -1,0 +1,27 @@
+{
+  "test_case_id": "TC007",
+  "category": "normal",
+  "scenario": "Business renewal with an open support issue",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 2,
+  "status": "success",
+  "response": "{\n  \"seats\": 130,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 1050,\n  \"discount_percent\": 10,\n  \"discount_reason\": \"Two-year contract discount\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [\n    \"Unresolved Excel export issue remains open\"\n  ],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C9\",\n    \"C10\",\n    \"C7\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 652,
+    "prompt_tokens": 853,
+    "total_tokens": 1505,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 526,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null,
+    "queue_time": 0.286595254,
+    "prompt_time": 0.043378341,
+    "completion_time": 0.67179189,
+    "total_time": 0.715170231
+  }
+}

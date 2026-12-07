@@ -1,0 +1,12 @@
+{
+  "test_case_id": "TC019",
+  "category": "decoy",
+  "scenario": "Outdated discount policy claims 20% approval",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "run_number": 3,
+  "status": "failed",
+  "response": null,
+  "usage": {},
+  "error": "Error code: 429"
+}

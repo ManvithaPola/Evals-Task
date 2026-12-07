@@ -56,15 +56,15 @@ logs/
 # =========================
 # Evaluation outputs
 # =========================
-results/evaluation/
+# results/evaluation/
 results/transcripts/
 results/groq
 results/gemini
 results/judge
 
 # Calibration backups
-results/calibration/
-
+# results/calibration/
+results/calibration/*_backup.*
 # =========================
 # Python testing/cache
 # =========================

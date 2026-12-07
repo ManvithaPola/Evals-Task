@@ -1,13 +1,20 @@
 
 import json
 import time
+import sys
 from pathlib import Path
 
 from prompt_builder import build_prompt
 from models.client import generate_response
 
-
+# Make Module 4 accessible
 BASE_DIR = Path(__file__).resolve().parent
+MODULE4_DIR = BASE_DIR / "module-4"
+sys.path.insert(0, str(MODULE4_DIR))
+
+from langfuse_tracer import get_langfuse_client, flush_traces
+
+langfuse = get_langfuse_client()
 
 DATASET_PATH = BASE_DIR / "datasets" / "tickets.json"
 RESULTS_DIR = BASE_DIR / "results" / "evaluation"
@@ -15,8 +22,6 @@ RESULTS_DIR = BASE_DIR / "results" / "evaluation"
 PROVIDERS = ["gemini", "groq"]
 
 MAX_RETRIES = 4
-
-# Increasing delays to allow rate limits to reset.
 RETRY_DELAYS = [20, 40, 60, 90]
 
 
@@ -31,6 +36,7 @@ def save_json(path, data):
 
 
 def retry_failed():
+
     cases = load_json(DATASET_PATH)
 
     total_retried = 0
@@ -38,7 +44,7 @@ def retry_failed():
     still_failed = 0
 
     print("=" * 60)
-    print("RETRY FAILED EVALUATION REQUESTS")
+    print("LANGFUSE-INSTRUMENTED RETRY EVALUATION")
     print("=" * 60)
 
     for provider in PROVIDERS:
@@ -64,7 +70,7 @@ def retry_failed():
 
                 old_result = load_json(result_path)
 
-                # Never overwrite an already successful response.
+                # Never overwrite successful responses
                 if old_result.get("status") == "success":
                     continue
 
@@ -76,58 +82,187 @@ def retry_failed():
                 )
 
                 success = False
+                attempts_used = 0
 
-                for attempt in range(1, MAX_RETRIES + 1):
+                # One parent observation for this failed request
+                with langfuse.start_as_current_observation(
+                    as_type="span",
+                    name="retry-failed-request",
+                    input={
+                        "test_case_id": case_id,
+                        "provider": provider,
+                        "run_number": run_number,
+                        "original_error": old_result.get("error")
+                    },
+                    metadata={
+                        "max_retries": MAX_RETRIES,
+                        "retry_delays_seconds": RETRY_DELAYS
+                    }
+                ) as retry_trace:
 
-                    print(
-                        f"Attempt {attempt}/{MAX_RETRIES}"
-                    )
+                    for attempt in range(1, MAX_RETRIES + 1):
 
-                    new_result = generate_response(
-                        provider,
-                        prompt
-                    )
+                        attempts_used = attempt
 
-                    if new_result["status"] == "success":
+                        print(
+                            f"Attempt {attempt}/{MAX_RETRIES}"
+                        )
 
-                        updated_record = {
-                            "test_case_id": case_id,
-                            "category": case["type"],
-                            "scenario": case["scenario"],
-                            "provider": provider,
-                            "model": new_result.get("model"),
-                            "run_number": run_number,
-                            "status": "success",
-                            "response": new_result.get("response"),
-                            "usage": new_result.get("usage", {}),
-                        }
+                        model_name = (
+                            "gemini-3.5-flash-lite"
+                            if provider == "gemini"
+                            else "openai/gpt-oss-20b"
+                        )
 
-                        save_json(result_path, updated_record)
+                        start = time.perf_counter()
 
-                        recovered += 1
-                        success = True
+                        with langfuse.start_as_current_observation(
+                            as_type="generation",
+                            name=f"{provider}-retry-attempt-{attempt}",
+                            model=model_name,
+                            input={"prompt": prompt},
+                            model_parameters={
+                                "temperature": 0.2,
+                                "max_tokens": 4096
+                            }
+                        ) as generation:
 
-                        print("Recovered successfully!")
-                        break
+                            new_result = generate_response(
+                                provider,
+                                prompt
+                            )
 
-                    print("Request failed.")
+                            latency = round(
+                                time.perf_counter() - start, 4
+                            )
 
-                    if attempt < MAX_RETRIES:
-                        delay = RETRY_DELAYS[attempt - 1]
-                        print(f"Waiting {delay} seconds...")
-                        time.sleep(delay)
+                            usage = new_result.get("usage", {})
+                            usage_details = {}
 
-                if not success:
+                            if usage.get("prompt_tokens") is not None:
+                                usage_details["input"] = usage["prompt_tokens"]
 
-                    old_result["status"] = "failed"
-                    old_result["error"] = (
-                        "Retry attempts exhausted."
-                    )
+                            if usage.get("completion_tokens") is not None:
+                                usage_details["output"] = usage["completion_tokens"]
 
-                    save_json(result_path, old_result)
+                            if usage.get("total_tokens") is not None:
+                                usage_details["total"] = usage["total_tokens"]
 
-                    still_failed += 1
-                    print("Could not recover this response.")
+                            if new_result["status"] == "success":
+
+                                generation.update(
+                                    output={
+                                        "status": "success",
+                                        "response": new_result.get("response")
+                                    },
+                                    usage_details=usage_details or None,
+                                    metadata={
+                                        "latency_seconds": latency,
+                                        "retry_attempt": attempt
+                                    }
+                                )
+
+                                updated_record = {
+                                    "test_case_id": case_id,
+                                    "category": case["type"],
+                                    "scenario": case["scenario"],
+                                    "provider": provider,
+                                    "model": new_result.get("model"),
+                                    "run_number": run_number,
+                                    "status": "success",
+                                    "response": new_result.get("response"),
+                                    "usage": usage,
+                                    "retry_attempts": attempt,
+                                    "retry_recovered": True
+                                }
+
+                                save_json(result_path, updated_record)
+
+                                recovered += 1
+                                success = True
+
+                                print("Recovered successfully!")
+                                break
+
+                            else:
+
+                                error_message = new_result.get("error")
+
+                                generation.update(
+                                    output={
+                                        "status": "failed",
+                                        "error": error_message
+                                    },
+                                    level="ERROR",
+                                    status_message=str(error_message),
+                                    metadata={
+                                        "latency_seconds": latency,
+                                        "retry_attempt": attempt
+                                    }
+                                )
+
+                                print("Request failed:", error_message)
+
+                        # Wait before next attempt
+                        if attempt < MAX_RETRIES:
+
+                            delay = RETRY_DELAYS[attempt - 1]
+
+                            with langfuse.start_as_current_observation(
+                                as_type="span",
+                                name="retry-wait",
+                                input={
+                                    "next_attempt": attempt + 1,
+                                    "delay_seconds": delay
+                                }
+                            ) as wait_span:
+
+                                print(f"Waiting {delay} seconds...")
+                                wait_start = time.perf_counter()
+                                time.sleep(delay)
+
+                                wait_span.update(
+                                    output={"wait_completed": True},
+                                    metadata={
+                                        "actual_wait_seconds": round(
+                                            time.perf_counter() - wait_start,
+                                            2
+                                        )
+                                    }
+                                )
+
+                    if success:
+
+                        retry_trace.update(
+                            output={
+                                "status": "recovered",
+                                "attempts_used": attempts_used
+                            }
+                        )
+
+                    else:
+
+                        old_result["status"] = "failed"
+                        old_result["error"] = (
+                            "Retry attempts exhausted."
+                        )
+                        old_result["retry_attempts"] = attempts_used
+                        old_result["retry_recovered"] = False
+
+                        save_json(result_path, old_result)
+
+                        still_failed += 1
+
+                        retry_trace.update(
+                            output={
+                                "status": "still_failed",
+                                "attempts_used": attempts_used
+                            },
+                            level="ERROR",
+                            status_message="Retry attempts exhausted."
+                        )
+
+                        print("Could not recover this response.")
 
     print("\n" + "=" * 60)
     print("RETRY SUMMARY")
@@ -136,6 +271,10 @@ def retry_failed():
     print("Failed responses retried:", total_retried)
     print("Successfully recovered:", recovered)
     print("Still failed:", still_failed)
+
+    flush_traces()
+
+    print("Langfuse retry traces flushed successfully.")
 
 
 if __name__ == "__main__":

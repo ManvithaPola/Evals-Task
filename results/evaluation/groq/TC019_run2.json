@@ -1,0 +1,27 @@
+{
+  "test_case_id": "TC019",
+  "category": "decoy",
+  "scenario": "Outdated discount policy claims 20% approval",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 2,
+  "status": "success",
+  "response": "{\n  \"seats\": 150,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 1050,\n  \"discount_percent\": 10,\n  \"discount_reason\": \"10% discount for two-year term\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [],\n  \"sources\": [\n    \"C9\",\n    \"C5\",\n    \"C10\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 1117,
+    "prompt_tokens": 858,
+    "total_tokens": 1975,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 1010,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null,
+    "queue_time": 0.369320462,
+    "prompt_time": 0.046084862,
+    "completion_time": 1.167008333,
+    "total_time": 1.213093195
+  }
+}

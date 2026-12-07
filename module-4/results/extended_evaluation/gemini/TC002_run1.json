@@ -1,0 +1,21 @@
+{
+  "test_case_id": "TC002",
+  "category": "normal",
+  "scenario": "Business renewal with 80 seats",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "run_number": 1,
+  "status": "success",
+  "response": "{\n  \"seats\": 80,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 1100,\n  \"discount_percent\": 0,\n  \"discount_reason\": \"No applicable discount (80 seats is below the 100+ threshold for the volume discount, and the customer is renewing for a one-year contract instead of a two-year contract, making them ineligible for the two-year discount).\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [\n    \"Customer wants to renew for a one-year term, which removes eligibility for the two-year contract discount.\",\n    \"Seat count (80 seats) is below the threshold (100+ seats) required for the volume discount.\"\n  ],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C6\",\n    \"C9\",\n    \"C10\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 230,
+    "prompt_tokens": 888,
+    "total_tokens": 1118,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+  },
+  "source_trace_id": null,
+  "failure_type": null,
+  "source_workflow": null,
+  "evaluation_track": null
+}

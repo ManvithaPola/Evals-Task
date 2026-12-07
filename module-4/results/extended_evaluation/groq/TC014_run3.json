@@ -1,0 +1,37 @@
+{
+  "test_case_id": "TC014",
+  "category": "edge",
+  "scenario": "Customer requests a discount above approval limit",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 3,
+  "status": "success",
+  "response": "{\n  \"seats\": 150,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 1050,\n  \"discount_percent\": 10,\n  \"discount_reason\": \"Two-year discount 10% per commercial rule\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C9\",\n    \"C10\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 771,
+    "prompt_tokens": 854,
+    "total_tokens": 1625,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 657,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 768,
+      "image_tokens": null,
+      "text_tokens": null
+    },
+    "queue_time": 0.366429099,
+    "prompt_time": 0.006731978,
+    "completion_time": 0.919582643,
+    "total_time": 0.926314621
+  },
+  "source_trace_id": null,
+  "failure_type": null,
+  "source_workflow": null,
+  "evaluation_track": null
+}

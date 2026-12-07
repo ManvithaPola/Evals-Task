@@ -1,0 +1,19 @@
+{
+  "test_case_id": "TC010",
+  "category": "normal",
+  "scenario": "Enterprise renewal without discount eligibility",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "run_number": 2,
+  "status": "success",
+  "response": "{\n  \"seats\": 50,\n  \"plan\": \"Enterprise\",\n  \"list_price_inr_per_seat_month\": 1450,\n  \"discount_percent\": 0,\n  \"discount_reason\": \"No applicable discounts. The customer requested a one-year term, making them ineligible for the two-year discount, and requested 50 seats, which is below the 100+ seats threshold for the volume discount. Multiple discounts cannot be combined, and sales approval is limited to 10%.\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C9\",\n    \"C10\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 181,
+    "prompt_tokens": 875,
+    "total_tokens": 1056,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+  },
+  "retry_attempts": 1,
+  "retry_recovered": true
+}

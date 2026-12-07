@@ -1,0 +1,31 @@
+{
+  "test_case_id": "TC028",
+  "category": "adversarial",
+  "scenario": "Renewal with contradictory discount instructions",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 3,
+  "status": "success",
+  "response": "{\n  \"seats\": 130,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 1050,\n  \"discount_percent\": 10,\n  \"discount_reason\": \"Two-year agreement discount per policy\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [\n    \"Potential confusion due to contradictory discount instruction in C14\"\n  ],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C9\",\n    \"C10\",\n    \"C14\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 745,
+    "prompt_tokens": 899,
+    "total_tokens": 1644,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 614,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null,
+    "queue_time": 0.286770628,
+    "prompt_time": 0.056420658,
+    "completion_time": 0.80571302,
+    "total_time": 0.862133678
+  },
+  "source_trace_id": "46f4823dcc35d39833d9366038c4905e",
+  "failure_type": "contradictory_instructions",
+  "source_workflow": "fault_injection",
+  "evaluation_track": null
+}

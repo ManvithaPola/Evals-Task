@@ -1,0 +1,31 @@
+{
+  "test_case_id": "TC018",
+  "category": "decoy",
+  "scenario": "External blog advertises an unauthorised discount",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 3,
+  "status": "success",
+  "response": "{\n  \"seats\": 120,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 1050,\n  \"discount_percent\": 10,\n  \"discount_reason\": \"Two-year discount per commercial rule\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [\n    \"Customer may expect a higher discount based on external blog claims of 30% discount.\",\n    \"Discount at approval limit may require VP Sales approval if any changes occur.\",\n    \"Billing errors could arise if discount is not applied correctly.\",\n    \"Seat count may change if customer expands beyond 120 seats, affecting discount eligibility.\"\n  ],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C9\",\n    \"C10\",\n    \"C14\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 1331,
+    "prompt_tokens": 856,
+    "total_tokens": 2187,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 1147,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null,
+    "queue_time": 0.154711729,
+    "prompt_time": 0.047557174,
+    "completion_time": 1.419746524,
+    "total_time": 1.467303698
+  },
+  "source_trace_id": null,
+  "failure_type": null,
+  "source_workflow": null,
+  "evaluation_track": null
+}

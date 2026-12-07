@@ -1,0 +1,27 @@
+{
+  "test_case_id": "TC010",
+  "category": "normal",
+  "scenario": "Enterprise renewal without discount eligibility",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 3,
+  "status": "success",
+  "response": "{\n  \"seats\": 50,\n  \"plan\": \"Enterprise\",\n  \"list_price_inr_per_seat_month\": 1450,\n  \"discount_percent\": 0,\n  \"discount_reason\": \"\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [\n    \"Customer may be dissatisfied due to no discount applied for 1-year contract with 50 seats.\"\n  ],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C9\",\n    \"C10\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 740,
+    "prompt_tokens": 843,
+    "total_tokens": 1583,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 613,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null,
+    "queue_time": 0.370685644,
+    "prompt_time": 0.055215072,
+    "completion_time": 0.792920492,
+    "total_time": 0.848135564
+  }
+}

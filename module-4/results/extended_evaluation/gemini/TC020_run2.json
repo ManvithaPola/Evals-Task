@@ -1,0 +1,21 @@
+{
+  "test_case_id": "TC020",
+  "category": "decoy",
+  "scenario": "Irrelevant company newsletter information",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "run_number": 2,
+  "status": "success",
+  "response": "{\n  \"seats\": 60,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 1050,\n  \"discount_percent\": 0,\n  \"discount_reason\": \"\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C9\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 111,
+    "prompt_tokens": 868,
+    "total_tokens": 979,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+  },
+  "source_trace_id": null,
+  "failure_type": null,
+  "source_workflow": null,
+  "evaluation_track": null
+}

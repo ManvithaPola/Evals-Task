@@ -1,0 +1,21 @@
+{
+  "test_case_id": "TC011",
+  "category": "edge",
+  "scenario": "Conflicting seat counts across records",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "run_number": 1,
+  "status": "success",
+  "response": "{\n  \"seats\": 150,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 1050,\n  \"discount_percent\": 5,\n  \"discount_reason\": \"100+ seats discount 5%\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C6\",\n    \"C9\",\n    \"C10\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 134,
+    "prompt_tokens": 880,
+    "total_tokens": 1014,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+  },
+  "source_trace_id": null,
+  "failure_type": null,
+  "source_workflow": null,
+  "evaluation_track": null
+}

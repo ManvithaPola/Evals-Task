@@ -1,0 +1,27 @@
+{
+  "test_case_id": "TC008",
+  "category": "normal",
+  "scenario": "Small customer choosing two-year renewal",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 1,
+  "status": "success",
+  "response": "{\n  \"seats\": 90,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 1050,\n  \"discount_percent\": 10,\n  \"discount_reason\": \"Two-year discount per commercial rule\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [\n    \"Discount at 10% is at the approval limit; ensure no higher discount is applied.\",\n    \"Two-year contract may affect billing cycle; ensure billing aligns with contract terms.\"\n  ],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C9\",\n    \"C10\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 987,
+    "prompt_tokens": 843,
+    "total_tokens": 1830,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 837,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null,
+    "queue_time": 0.369163829,
+    "prompt_time": 0.044500606,
+    "completion_time": 1.006536006,
+    "total_time": 1.051036612
+  }
+}

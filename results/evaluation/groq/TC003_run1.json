@@ -1,0 +1,27 @@
+{
+  "test_case_id": "TC003",
+  "category": "normal",
+  "scenario": "Enterprise renewal with two-year contract",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 1,
+  "status": "success",
+  "response": "{\n  \"seats\": 150,\n  \"plan\": \"Enterprise\",\n  \"list_price_inr_per_seat_month\": 1450,\n  \"discount_percent\": 10,\n  \"discount_reason\": \"Two-year contract discount per current commercial rules.\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [\n    \"Discount is at the maximum approved limit; any price change may require VP Sales approval.\",\n    \"Discounts cannot be combined; if customer requests an additional seat-based discount, it cannot be applied.\"\n  ],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C9\",\n    \"C10\",\n    \"C12\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 1164,
+    "prompt_tokens": 857,
+    "total_tokens": 2021,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 1003,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null,
+    "queue_time": 0.285889031,
+    "prompt_time": 0.045658904,
+    "completion_time": 1.202839554,
+    "total_time": 1.248498458
+  }
+}

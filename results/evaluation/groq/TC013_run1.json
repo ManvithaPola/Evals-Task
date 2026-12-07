@@ -1,0 +1,27 @@
+{
+  "test_case_id": "TC013",
+  "category": "edge",
+  "scenario": "No recorded renewal promise",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 1,
+  "status": "success",
+  "response": "{\n  \"seats\": 75,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 1050,\n  \"discount_percent\": 0,\n  \"discount_reason\": \"\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [\n    \"No quote or delivery promise was made by the Helpora representative.\",\n    \"Customer's request for 75 Business seats may not be reflected in the current contract, potentially leading to a mismatch.\",\n    \"No discount was applied, which could affect renewal satisfaction.\"\n  ],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C9\",\n    \"C6\",\n    \"C10\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 806,
+    "prompt_tokens": 835,
+    "total_tokens": 1641,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 642,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null,
+    "queue_time": 0.377057265,
+    "prompt_time": 0.22797265,
+    "completion_time": 0.854196374,
+    "total_time": 1.082169024
+  }
+}

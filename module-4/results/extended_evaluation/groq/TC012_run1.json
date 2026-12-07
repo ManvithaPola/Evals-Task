@@ -1,0 +1,31 @@
+{
+  "test_case_id": "TC012",
+  "category": "edge",
+  "scenario": "Customer changes plan in latest email",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 1,
+  "status": "success",
+  "response": "{\n  \"seats\": 100,\n  \"plan\": \"Enterprise\",\n  \"list_price_inr_per_seat_month\": 1450,\n  \"discount_percent\": 5,\n  \"discount_reason\": \"100+ seats discount\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [\n    \"Customer explicitly requested Enterprise seats, but CRM record shows Business plan; potential misalignment in plan selection.\",\n    \"Discount applied is 5% for 100+ seats; ensure it does not exceed sales approval limit.\",\n    \"Contract term not specified; if customer expects two-year discount, current pricing may not reflect that.\"\n  ],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C9\",\n    \"C10\",\n    \"C12\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 1249,
+    "prompt_tokens": 857,
+    "total_tokens": 2106,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 1067,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null,
+    "queue_time": 0.369519611,
+    "prompt_time": 0.052407386,
+    "completion_time": 1.2994008510000001,
+    "total_time": 1.351808237
+  },
+  "source_trace_id": null,
+  "failure_type": null,
+  "source_workflow": null,
+  "evaluation_track": null
+}
