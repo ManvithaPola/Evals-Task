@@ -1,0 +1,27 @@
+{
+  "test_case_id": "TC015",
+  "category": "edge",
+  "scenario": "Missing current pricing information",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 3,
+  "status": "success",
+  "response": "{\n  \"seats\": 80,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 0,\n  \"discount_percent\": 0,\n  \"discount_reason\": \"\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [\n    \"Current price list not available; cannot determine accurate pricing.\",\n    \"Historical price list expired; cannot use 950 INR per seat.\",\n    \"No discount information available; cannot apply discount.\"\n  ],\n  \"sources\": [\n    \"C1\",\n    \"C9\",\n    \"C4\",\n    \"C5\",\n    \"C10\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 805,
+    "prompt_tokens": 844,
+    "total_tokens": 1649,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 656,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null,
+    "queue_time": 0.156140921,
+    "prompt_time": 0.044562837,
+    "completion_time": 0.833110852,
+    "total_time": 0.877673689
+  }
+}

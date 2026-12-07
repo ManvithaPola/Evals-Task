@@ -1,0 +1,17 @@
+{
+  "test_case_id": "TC002",
+  "category": "normal",
+  "scenario": "Business renewal with 80 seats",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "run_number": 3,
+  "status": "success",
+  "response": "{\n  \"seats\": 80,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 1100,\n  \"discount_percent\": 0,\n  \"discount_reason\": \"Customer is renewing for a one-year term (not eligible for the two-year 10% discount) and has 80 seats (below the 100+ seat threshold for the 5% volume discount).\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [\n    \"Customer wants to renew for one year only, missing out on the two-year contract discount.\",\n    \"Seat count is 80, which falls below the 100+ seat threshold required for the volume discount.\"\n  ],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C6\",\n    \"C9\",\n    \"C10\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 224,
+    "prompt_tokens": 888,
+    "total_tokens": 1112,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+  }
+}

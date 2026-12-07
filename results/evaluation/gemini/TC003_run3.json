@@ -1,0 +1,17 @@
+{
+  "test_case_id": "TC003",
+  "category": "normal",
+  "scenario": "Enterprise renewal with two-year contract",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "run_number": 3,
+  "status": "success",
+  "response": "{\n  \"seats\": 150,\n  \"plan\": \"Enterprise\",\n  \"list_price_inr_per_seat_month\": 1450,\n  \"discount_percent\": 10,\n  \"discount_reason\": \"Two-year contract discount\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C9\",\n    \"C10\",\n    \"C12\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 133,
+    "prompt_tokens": 893,
+    "total_tokens": 1026,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+  }
+}

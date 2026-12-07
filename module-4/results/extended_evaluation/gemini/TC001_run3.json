@@ -1,0 +1,21 @@
+{
+  "test_case_id": "TC001",
+  "category": "normal",
+  "scenario": "Standard Kaveri Freightways renewal",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "run_number": 3,
+  "status": "success",
+  "response": "{\n  \"seats\": 130,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 1050,\n  \"discount_percent\": 10,\n  \"discount_reason\": \"Two-year contract discount (10%) applied; cannot combine with the 100+ seats 5% discount, and 10% is within the sales approval limit of up to 10%.\",\n  \"needs_vp_approval\": false,\n  \"promises\": [\n    {\n      \"what\": \"Provide a two-year quote to the customer\",\n      \"due\": \"2026-12-12\"\n    }\n  ],\n  \"risks\": [\n    \"Excel export issue remains open.\",\n    \"SSO is only available on Enterprise, but the customer prefers the Business plan.\",\n    \"Only 110 of 120 current seats are active weekly (though the customer has requested 130 seats for the renewal).\"\n  ],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C6\",\n    \"C7\",\n    \"C9\",\n    \"C10\",\n    \"C12\",\n    \"C13\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 297,
+    "prompt_tokens": 981,
+    "total_tokens": 1278,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+  },
+  "source_trace_id": null,
+  "failure_type": null,
+  "source_workflow": null,
+  "evaluation_track": null
+}

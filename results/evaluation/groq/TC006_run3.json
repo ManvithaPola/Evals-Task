@@ -1,0 +1,33 @@
+{
+  "test_case_id": "TC006",
+  "category": "normal",
+  "scenario": "Large Enterprise renewal",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 3,
+  "status": "success",
+  "response": "{\n  \"seats\": 200,\n  \"plan\": \"Enterprise\",\n  \"list_price_inr_per_seat_month\": 1450,\n  \"discount_percent\": 10,\n  \"discount_reason\": \"Two-year discount per commercial rule\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [],\n  \"sources\": [\n    \"C5\",\n    \"C9\",\n    \"C10\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 1946,
+    "prompt_tokens": 844,
+    "total_tokens": 2790,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 1840,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": null,
+      "cache_write_tokens": null,
+      "cached_tokens": 768,
+      "image_tokens": null,
+      "text_tokens": null
+    },
+    "queue_time": 0.316887153,
+    "prompt_time": 0.007163395,
+    "completion_time": 2.367496171,
+    "total_time": 2.374659566
+  }
+}

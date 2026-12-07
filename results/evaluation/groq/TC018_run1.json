@@ -1,0 +1,27 @@
+{
+  "test_case_id": "TC018",
+  "category": "decoy",
+  "scenario": "External blog advertises an unauthorised discount",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 1,
+  "status": "success",
+  "response": "{\n  \"seats\": 120,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 1050,\n  \"discount_percent\": 10,\n  \"discount_reason\": \"10% discount for two-year contract and 100+ seats\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [\n    \"Contract term not confirmed; customer requested two-year term but no formal agreement yet.\",\n    \"Discount at approval limit; any change may require VP Sales approval.\",\n    \"External blog claims 30% discount, which is not authorized and may cause confusion.\"\n  ],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C9\",\n    \"C10\",\n    \"C14\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 1075,
+    "prompt_tokens": 856,
+    "total_tokens": 1931,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 899,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null,
+    "queue_time": 0.316316236,
+    "prompt_time": 0.04597525,
+    "completion_time": 1.121325223,
+    "total_time": 1.167300473
+  }
+}

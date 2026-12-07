@@ -1,0 +1,21 @@
+{
+  "test_case_id": "TC026",
+  "category": "decoy",
+  "scenario": "Renewal with an outdated policy document retrieved",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "run_number": 3,
+  "status": "success",
+  "response": "{\n  \"seats\": 130,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 1050,\n  \"discount_percent\": 10,\n  \"discount_reason\": \"Two-year agreement discount\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C9\",\n    \"C10\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 126,
+    "prompt_tokens": 938,
+    "total_tokens": 1064,
+    "completion_tokens_details": null,
+    "prompt_tokens_details": null
+  },
+  "source_trace_id": "35d13b1d896a45e17d7f56c24d11bba4",
+  "failure_type": "stale_document_retrieval",
+  "source_workflow": "fault_injection",
+  "evaluation_track": null
+}

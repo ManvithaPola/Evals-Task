@@ -1,0 +1,27 @@
+{
+  "test_case_id": "TC001",
+  "category": "normal",
+  "scenario": "Standard Kaveri Freightways renewal",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 2,
+  "status": "success",
+  "response": "{\n  \"seats\": 130,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 1050,\n  \"discount_percent\": 5,\n  \"discount_reason\": \"100+ seats discount per commercial rules\",\n  \"needs_vp_approval\": false,\n  \"promises\": [\n    {\n      \"what\": \"Provide a two-year quote\",\n      \"due\": \"2026-12-12\"\n    }\n  ],\n  \"risks\": [\n    \"Unresolved Excel export issue may impact customer satisfaction.\",\n    \"Contract renewal term not confirmed; current brief assumes one-year renewal.\",\n    \"Seat count increase to 130 may affect billing and require updated provisioning.\",\n    \"SSO is only available on Enterprise plan; customer prefers Business, which may limit future SSO integration.\",\n    \"Active seat usage is 110 of 120 seats weekly; potential churn risk if usage declines.\",\n    \"Discount applied is 5% for 100+ seats; if contract term changes, discount may not apply.\",\n    \"No VP approval required for 5% discount; higher discounts would need approval.\",\n    \"Pricing based on current price list; any future price changes could affect cost.\",\n    \"Customer requested 130 seats from January; if request changes, pricing may need adjustment.\"\n  ],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C6\",\n    \"C7\",\n    \"C9\",\n    \"C10\",\n    \"C12\",\n    \"C13\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 1583,
+    "prompt_tokens": 930,
+    "total_tokens": 2513,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 1255,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null,
+    "queue_time": 0.257797544,
+    "prompt_time": 0.049345723,
+    "completion_time": 1.69229832,
+    "total_time": 1.741644043
+  }
+}

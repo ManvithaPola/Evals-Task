@@ -1,0 +1,12 @@
+{
+  "test_case_id": "TC010",
+  "category": "normal",
+  "scenario": "Enterprise renewal without discount eligibility",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "run_number": 1,
+  "status": "failed",
+  "response": null,
+  "usage": {},
+  "error": "Error code: 429"
+}

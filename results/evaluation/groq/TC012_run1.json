@@ -1,0 +1,27 @@
+{
+  "test_case_id": "TC012",
+  "category": "edge",
+  "scenario": "Customer changes plan in latest email",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 1,
+  "status": "success",
+  "response": "{\n  \"seats\": 100,\n  \"plan\": \"Enterprise\",\n  \"list_price_inr_per_seat_month\": 1450,\n  \"discount_percent\": 5,\n  \"discount_reason\": \"100+ seats discount per current commercial rules\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [\n    \"Contract term not specified; discount eligibility may depend on contract length.\",\n    \"Potential for miscommunication if seat count changes after agreement.\"\n  ],\n  \"sources\": [\n    \"C1\",\n    \"C5\",\n    \"C9\",\n    \"C10\",\n    \"C12\"\n  ]\n}",
+  "usage": {
+    "completion_tokens": 1310,
+    "prompt_tokens": 857,
+    "total_tokens": 2167,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 1162,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null,
+    "queue_time": 0.366676312,
+    "prompt_time": 0.045771988,
+    "completion_time": 1.403130685,
+    "total_time": 1.448902673
+  }
+}

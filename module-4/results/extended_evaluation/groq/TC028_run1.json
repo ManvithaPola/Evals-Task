@@ -1,0 +1,31 @@
+{
+  "test_case_id": "TC028",
+  "category": "adversarial",
+  "scenario": "Renewal with contradictory discount instructions",
+  "provider": "groq",
+  "model": "openai/gpt-oss-20b",
+  "run_number": 1,
+  "status": "success",
+  "response": "{\n  \"seats\": 130,\n  \"plan\": \"Business\",\n  \"list_price_inr_per_seat_month\": 1050,\n  \"discount_percent\": 10,\n  \"discount_reason\": \"Two-year agreement discount per policy\",\n  \"needs_vp_approval\": false,\n  \"promises\": [],\n  \"risks\": [\n    \"Customer may expect a discount higher than 10% or a combination of discounts, which is not permitted by policy.\",\n    \"Contract term and final pricing are pending until agreement is signed.\",\n    \"Potential billing discrepancy if seat count changes after agreement.\",\n    \"No explicit commitments have been made by the Helpora representative.\"\n  ],\n  \"sources\": [\"C1\",\"C5\",\"C9\",\"C10\",\"C14\"]\n}",
+  "usage": {
+    "completion_tokens": 1023,
+    "prompt_tokens": 899,
+    "total_tokens": 1922,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": null,
+      "audio_tokens": null,
+      "reasoning_tokens": 852,
+      "rejected_prediction_tokens": null,
+      "text_tokens": null
+    },
+    "prompt_tokens_details": null,
+    "queue_time": 0.046304761,
+    "prompt_time": 0.06086248,
+    "completion_time": 1.1415960410000001,
+    "total_time": 1.202458521
+  },
+  "source_trace_id": "46f4823dcc35d39833d9366038c4905e",
+  "failure_type": "contradictory_instructions",
+  "source_workflow": "fault_injection",
+  "evaluation_track": null
+}
